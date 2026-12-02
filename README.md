@@ -21,7 +21,7 @@ A modern weather dashboard application built with Java 17, Spring Boot 3, and Th
 
 - **Backend**: Java 17, Spring Boot 3.2.5
 - **Frontend**: Thymeleaf, CSS3 (Custom Variables), JavaScript (ES6)
-- **APIs**: OpenWeatherMap (Geo API), Open-Meteo (Weather API)
+- **APIs**: OpenWeatherMap (Geo API), Open-Meteo (Weather API), Google Weather (current conditions)
 - **Build Tool**: Maven
 
 ## ⚙️ Installation & Setup
@@ -29,7 +29,7 @@ A modern weather dashboard application built with Java 17, Spring Boot 3, and Th
 ### Prerequisites
 - **JDK 17** or higher installed.
 - **Apache Maven** installed.
-- An **OpenWeatherMap API Key** (Required for city geocoding).
+- An **OpenWeatherMap API Key** (required for city geocoding) and a **Google Weather API key** (required for `/v3`).
 
 ### 1. Clone the Repository
 ```bash
@@ -47,6 +47,11 @@ $env:OPENWEATHER_API_KEY = 'your_api_key_here'
 
 # Linux/macOS
 export OPENWEATHER_API_KEY='your_api_key_here'
+```
+
+For the `/v3` endpoint, also set your Google Weather API key:
+```bash
+export GOOGLE_WEATHER_API_KEY='your_google_weather_api_key'
 ```
 
 **Option B: application.properties**
@@ -70,6 +75,9 @@ The application will be available at: `http://localhost:5000`
 | `/` | GET | Main landing page. |
 | `/weather` | POST | Standard weather view (Current + 5-day forecast). |
 | `/v2` | GET/POST | Advanced Dashboard view with extended forecast and historical data. |
+| `/v3?city={city}` | GET/POST | Google Weather current conditions and up to 10 days of forecast in the `/v2` dashboard UI. |
+
+`/v3` reuses the `/v2` dashboard template. It uses OpenWeatherMap's geocoding endpoint to resolve the city, then requests current conditions and daily forecasts from Google Weather.
 
 ## 📁 Project Structure
 

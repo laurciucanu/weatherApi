@@ -334,7 +334,7 @@
 <body xmlns:th="http://www.thymeleaf.org">
     <div class="wrapper">
         <div class="search-bar">
-            <form method="POST" th:action="@{/v2}" style="display: flex; width: 100%; gap: 10px;">
+            <form method="POST" th:action="${v3} ? '/v3' : '/v2'" style="display: flex; width: 100%; gap: 10px;">
                 <input type="text" name="city" th:value="${city}" placeholder="Search city..." required>
                 <button type="submit">Search</button>
             </form>
@@ -356,7 +356,7 @@
             <div class="main-weather">
                 <h2 class="current-temp" th:text="${weather.temperature_2m} + '°'">0°</h2>
                 <div class="weather-detail">
-                    <p class="condition" th:text="${T(com.weatherapp.util.WeatherCodeMapper).getCondition(current_condition_code)}">Condition</p>
+                    <p class="condition" th:text="${current_condition_description != null ? current_condition_description : T(com.weatherapp.util.WeatherCodeMapper).getCondition(current_condition_code)}">Condition</p>
                     <p class="temp-range" th:text="'Max ' + ${current_max} + '° • Min ' + ${current_min} + '°'">Max 0° • Min 0°</p>
                 </div>
             </div>
@@ -396,10 +396,11 @@
                 <div class="forecast-header">
                     <h3>Forecast</h3>
                     <div class="duration-toggles">
-                        <form method="GET" th:action="@{/v2}" style="display: flex; gap: 4px;">
+                        <form method="GET" th:action="${v3} ? '/v3' : '/v2'" style="display: flex; gap: 4px;">
                             <input type="hidden" name="city" th:value="${city}">
                             <button type="submit" name="days" value="5" th:classappend="${days == 5} ? 'active' : ''" class="duration-btn">5 days</button>
-                            <button type="submit" name="days" value="15" th:classappend="${days == 15} ? 'active' : ''" class="duration-btn">15 days</button>
+                            <button th:if="${v3}" type="submit" name="days" value="10" th:classappend="${days == 10} ? 'active' : ''" class="duration-btn">10 days</button>
+                            <button th:unless="${v3}" type="submit" name="days" value="15" th:classappend="${days == 15} ? 'active' : ''" class="duration-btn">15 days</button>
                         </form>
                         </form>
                     </div>
@@ -412,7 +413,7 @@
                             <span style="display: none;"></span>
                         </div>
                         <div class="forecast-condition">
-                            ☁️ Cloudy
+                            ☁️ <span th:text="${day.condition != null ? day.condition : 'Cloudy'}">Cloudy</span>
                         </div>
                         <div class="temp-slider-container">
                             <div class="temp-slider-bar"
